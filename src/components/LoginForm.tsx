@@ -1,10 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { getSafeNextUrl, signInMock, useAuth } from "@/lib/auth";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { isLoggedIn } = useAuth();
+  const loggedInOverride = searchParams.get("loggedin") === "1";
+  const safeNext = getSafeNextUrl(searchParams.get("next"), "/browse");
+  const redirectingFromSubmitRef = useRef(false);
+
+  useEffect(() => {
+    if ((isLoggedIn || loggedInOverride) && !redirectingFromSubmitRef.current) {
+      router.replace("/browse");
+    }
+  }, [isLoggedIn, loggedInOverride, router]);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -43,8 +59,10 @@ export function LoginForm() {
       return;
     }
 
-    // Design only: no credentials are stored or logged before Supabase Auth is wired up.
-    setNotice("Sign-in will go live soon. Your details were not stored.");
+    // Mock sign-in state only (never stores or logs email/password); swaps for Supabase Auth later.
+    redirectingFromSubmitRef.current = true;
+    signInMock();
+    router.push(safeNext);
   };
 
   return (
@@ -234,7 +252,9 @@ export function LoginForm() {
           onClick={() => {
             setEmailError(null);
             setPasswordError(null);
-            setNotice("Google sign-in will be connected with Supabase Auth.");
+            redirectingFromSubmitRef.current = true;
+            signInMock();
+            router.push(safeNext);
           }}
           className="flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] border border-black/15 bg-white px-5 text-[14px] font-medium tracking-[-0.01em] text-[#141416] transition-colors duration-150 hover:border-black/25 hover:bg-[#f4f4f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
         >
@@ -268,17 +288,16 @@ export function LoginForm() {
       {/* Sign Up Prompt */}
       <p className="mt-6 text-center text-[13.5px] text-[#5c5d63]">
         New here?{" "}
-        <button
-          type="button"
-          onClick={() => {
-            setEmailError(null);
-            setPasswordError(null);
-            setNotice("Sign up opens soon. Check back shortly.");
-          }}
-          className="cursor-pointer rounded font-medium text-[#141416] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#e81e1e] hover:decoration-[#e81e1e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+        <Link
+          href={
+            searchParams.get("next")
+              ? `/signup?next=${encodeURIComponent(safeNext)}`
+              : "/signup"
+          }
+          className="rounded font-medium text-[#141416] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#e81e1e] hover:decoration-[#e81e1e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
         >
           Sign up
-        </button>
+        </Link>
       </p>
     </div>
   );
