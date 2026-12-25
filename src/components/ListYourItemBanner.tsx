@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { buildLoginHref, useAuth } from "@/lib/auth";
 
 interface CalculatorItem {
   id: string;
@@ -16,6 +18,7 @@ const CALCULATOR_ITEMS: CalculatorItem[] = [
 ];
 
 export function ListYourItemBanner() {
+  const { isLoggedIn } = useAuth();
   const [selectedId, setSelectedId] = useState<string>("camera");
   const [days, setDays] = useState<number>(6);
 
@@ -87,8 +90,8 @@ export function ListYourItemBanner() {
               List it and earn when someone borrows it.
             </p>
 
-            <button
-              type="button"
+            <Link
+              href={isLoggedIn ? "/list" : buildLoginHref("/list")}
               className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[14.5px] font-semibold tracking-[-0.01em] text-[#111111] transition-colors duration-150 hover:bg-[#EAEAEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>List your item</span>
@@ -108,7 +111,7 @@ export function ListYourItemBanner() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
+            </Link>
           </div>
 
           {/* Right White Earnings Calculator Card */}

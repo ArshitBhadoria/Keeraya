@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 interface TrustPoint {
   num: string;
@@ -299,8 +300,8 @@ export function TrustAndSafety() {
             Borrow without the worry<span className="text-[#e81e1e]">.</span>
           </h2>
 
-          <a
-            href="#safety-rules"
+          <Link
+            href="/safety-rules"
             className="m-0 inline-flex shrink-0 items-baseline gap-2 p-0 text-[14.5px] font-medium tracking-[-0.01em] text-[#141416] underline decoration-black/20 underline-offset-4 transition-colors duration-150 hover:text-[#e81e1e] hover:decoration-[#e81e1e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
           >
             <span>Read safety rules</span>
@@ -319,7 +320,7 @@ export function TrustAndSafety() {
               <path d="M5 12h14" />
               <path d="m13 6 6 6-6 6" />
             </svg>
-          </a>
+          </Link>
         </div>
 
         {/* Aligned Columns: Rental Slip (Left) & 4 Equal-Height Rows (Right) */}

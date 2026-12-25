@@ -1,15 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { NearbyItem } from "@/data/items";
+import { buildLoginHref, useAuth } from "@/lib/auth";
 
 interface ItemCardProps {
   item: NearbyItem;
 }
 
 export function ItemCard({ item }: ItemCardProps) {
+  const router = useRouter();
+  const { isLoggedIn } = useAuth();
   const [liked, setLiked] = useState(false);
   const [requested, setRequested] = useState(false);
+
+  const handleRequestClick = () => {
+    if (!isLoggedIn) {
+      router.push(buildLoginHref(`/items/${item.id}`));
+      return;
+    }
+    setRequested((prev) => !prev);
+  };
 
   return (
     <article className="group relative aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-[#1c1c20] shadow-[0_14px_34px_rgba(0,0,0,0.38)]">
@@ -48,7 +61,7 @@ export function ItemCard({ item }: ItemCardProps) {
           aria-label={liked ? `Remove ${item.name} from saved` : `Save ${item.name}`}
           aria-pressed={liked}
           onClick={() => setLiked((prev) => !prev)}
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md transition-colors duration-150 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="relative z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md transition-colors duration-150 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <svg
             aria-hidden="true"
@@ -69,7 +82,12 @@ export function ItemCard({ item }: ItemCardProps) {
       {/* Bottom Dark Gradient Overlay */}
       <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pt-20 pb-4">
         <h3 className="truncate text-[17px] font-semibold leading-tight tracking-[-0.02em] text-white">
-          {item.name}
+          <Link
+            href={`/items/${item.id}`}
+            className="rounded-sm after:absolute after:inset-0 after:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {item.name}
+          </Link>
         </h3>
 
         <div className="mt-1 flex items-center justify-between gap-2 text-[12px] text-white/80">
@@ -103,8 +121,8 @@ export function ItemCard({ item }: ItemCardProps) {
 
           <button
             type="button"
-            onClick={() => setRequested((prev) => !prev)}
-            className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+            onClick={handleRequestClick}
+            className={`relative z-20 shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
               requested
                 ? "bg-[#e81e1e] text-white"
                 : "bg-white text-[#111111] group-hover:bg-[#e81e1e] group-hover:text-white"

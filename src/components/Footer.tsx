@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 interface FooterColumn {
   heading: string;
@@ -9,27 +10,27 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: "Explore",
     links: [
-      { label: "Browse", href: "#near-you" },
-      { label: "Categories", href: "#browse-category-heading" },
-      { label: "How it works", href: "#how-it-works" },
-      { label: "List an item", href: "#list-item-banner-heading" },
+      { label: "Browse", href: "/browse" },
+      { label: "Categories", href: "/#browse-category-heading" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "List an item", href: "/list" },
     ],
   },
   {
     heading: "Help",
     links: [
-      { label: "Safety rules", href: "#safety" },
-      { label: "Prohibited items", href: "#prohibited-items" },
-      { label: "Report a problem", href: "#report" },
-      { label: "Contact", href: "#contact" },
+      { label: "Safety rules", href: "/safety-rules" },
+      { label: "Prohibited items", href: "/prohibited-items" },
+      { label: "Report a problem", href: "/report" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     heading: "Legal",
     links: [
-      { label: "Terms", href: "#terms" },
-      { label: "Privacy", href: "#privacy" },
-      { label: "Deposit and damage policy", href: "#deposit-policy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Deposit and damage policy", href: "/deposit-policy" },
     ],
   },
 ];
@@ -41,12 +42,12 @@ export function Footer() {
         {/* Top Row: Brand on Left, 3 Columns on Right (2 on mobile) */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <a
-              href="#"
+            <Link
+              href="/"
               className="inline-block text-[22px] font-semibold tracking-[-0.025em] text-white"
             >
               K<span className="text-[#e81e1e]">ee</span>raya
-            </a>
+            </Link>
             <p className="mt-3 max-w-[260px] text-[14px] font-normal leading-[1.5] text-white/60">
               Borrow what you need. Lend what you don&apos;t.
             </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   CATEGORY_FILTERS,
   NEARBY_ITEMS,
@@ -73,8 +74,8 @@ export function AvailableNearYou() {
 
         {/* Bottom CTA */}
         <div className="mt-8 flex justify-center">
-          <button
-            type="button"
+          <Link
+            href="/browse"
             className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#111111] px-7 py-3 text-[14.5px] font-medium tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-[#2A2A2A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <span>View all items</span>
@@ -94,7 +95,7 @@ export function AvailableNearYou() {
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

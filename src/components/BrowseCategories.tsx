@@ -1,7 +1,9 @@
 import React from "react";
+import Link from "next/link";
 
 interface CategoryCard {
   name: string;
+  slug: string;
   price: string;
   image: string;
   alt: string;
@@ -12,6 +14,7 @@ interface CategoryCard {
 const CATEGORIES: CategoryCard[] = [
   {
     name: "Cameras",
+    slug: "cameras",
     price: "from ₹299/day",
     image: "/images/categories/camera.png",
     alt: "Mirrorless camera cut-out",
@@ -21,6 +24,7 @@ const CATEGORIES: CategoryCard[] = [
   },
   {
     name: "Drills & Tools",
+    slug: "tools",
     price: "from ₹99/day",
     image: "/images/categories/drill.png",
     alt: "Cordless power drill cut-out",
@@ -30,6 +34,7 @@ const CATEGORIES: CategoryCard[] = [
   },
   {
     name: "Cycles",
+    slug: "cycles",
     price: "from ₹79/day",
     image: "/images/categories/cycle.png",
     alt: "Minimalist road bicycle cut-out",
@@ -39,6 +44,7 @@ const CATEGORIES: CategoryCard[] = [
   },
   {
     name: "Gaming",
+    slug: "gaming",
     price: "from ₹199/day",
     image: "/images/categories/gaming.png",
     alt: "Wireless gaming controller cut-out",
@@ -48,6 +54,7 @@ const CATEGORIES: CategoryCard[] = [
   },
   {
     name: "Books",
+    slug: "books",
     price: "from ₹29/day",
     image: "/images/categories/books.png",
     alt: "Stack of hardcover books cut-out",
@@ -57,6 +64,7 @@ const CATEGORIES: CategoryCard[] = [
   },
   {
     name: "Lab Gear",
+    slug: "lab-gear",
     price: "from ₹49/day",
     image: "/images/categories/lab-gear.png",
     alt: "Folded slate lab coat, safety goggles, and flask cut-out",
@@ -66,6 +74,7 @@ const CATEGORIES: CategoryCard[] = [
   },
   {
     name: "Speakers",
+    slug: "speakers",
     price: "from ₹149/day",
     image: "/images/categories/speaker.png",
     alt: "Portable wireless Bluetooth speaker cut-out",
@@ -75,6 +84,7 @@ const CATEGORIES: CategoryCard[] = [
   },
   {
     name: "Camping Gear",
+    slug: "camping",
     price: "from ₹199/day",
     image: "/images/categories/camping.png",
     alt: "Minimalist 2-person camping dome tent cut-out",
@@ -134,10 +144,10 @@ export function BrowseCategories() {
 
           <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-7 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-8 lg:gap-4 lg:overflow-visible lg:px-0 lg:pt-7 lg:pb-0">
             {CATEGORIES.map((category) => (
-              <button
+              <Link
                 key={category.name}
-                type="button"
-                className={`group relative flex h-[156px] w-[148px] shrink-0 snap-start cursor-pointer flex-col justify-between overflow-visible rounded-[18px] border px-3 pt-0 pb-3.5 text-left shadow-[0_8px_22px_rgba(15,23,42,0.04)] transition-colors duration-200 sm:w-[162px] lg:w-auto ${category.cardToneClass}`}
+                href={`/browse?category=${category.slug}`}
+                className={`group relative flex h-[156px] w-[148px] shrink-0 snap-start cursor-pointer flex-col justify-between overflow-visible rounded-[18px] border px-3 pt-0 pb-3.5 text-left shadow-[0_8px_22px_rgba(15,23,42,0.04)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] sm:w-[162px] lg:w-auto ${category.cardToneClass}`}
               >
                 {/* Slightly enlarged, tilted cut-out photo overflowing the top edge */}
                 <div className="-mt-7 flex h-[104px] w-full items-center justify-center">
@@ -180,7 +190,7 @@ export function BrowseCategories() {
                     </svg>
                   </span>
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
         </div>

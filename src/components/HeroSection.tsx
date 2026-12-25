@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Navbar } from "./Navbar";
+import { useRouter } from "next/navigation";
 
 function SquareN() {
   return (
@@ -78,16 +78,19 @@ function FloatingPill({
 }
 
 export function HeroSection() {
+  const router = useRouter();
   const [query, setQuery] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmed = query.trim();
+    router.push(
+      trimmed ? `/browse?q=${encodeURIComponent(trimmed)}` : "/browse"
+    );
   };
 
   return (
     <section className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-transparent">
-      <Navbar />
-
       {/* Main Centered Hero Content */}
       <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-between px-6 pt-[calc(70px+9.5vh)] pb-[13.5vh] sm:pt-[calc(74px+11vh)] sm:pb-[14.5vh]">
         <div className="flex flex-col items-center text-center">
@@ -118,7 +121,7 @@ export function HeroSection() {
           </p>
 
           <Link
-            href="/login"
+            href="/signup"
             className="dark-pill-btn mt-8 inline-flex cursor-pointer items-center gap-2 rounded-[14px] px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
           >
             <span>Join Keeraya</span>
@@ -206,13 +209,13 @@ export function HeroSection() {
             </button>
           </div>
 
-          <button
-            type="button"
-            aria-label="Quick capture"
+          <Link
+            href="/browse?near=true"
+            aria-label="Browse items near me"
             className="frosted-search-bar flex h-[50px] w-[50px] shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 hover:bg-white/95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] sm:h-[54px] sm:w-[54px]"
           >
             <span className="h-[13.5px] w-[13.5px] rotate-45 rounded-[2.5px] bg-[#e81e1e] sm:h-[14.5px] sm:w-[14.5px]" />
-          </button>
+          </Link>
         </form>
       </div>
 
