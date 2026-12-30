@@ -10,6 +10,7 @@ import React, {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
 import {
   deleteMyItem,
   fetchMyItems,
@@ -20,7 +21,7 @@ import {
   type MyItemsTab,
   type MyListingItem,
 } from "@/data/my-items";
-
+import { IncomingRequestsPanel } from "@/components/IncomingRequestsPanel";
 const VALID_TABS: MyItemsTab[] = ["active", "paused", "drafts"];
 
 function parseTab(raw: string | null): MyItemsTab {
@@ -272,7 +273,8 @@ export function MyItemsClient() {
             {summary.activeCount}
           </p>
         </div>
-
+{/* OWNER INCOMING REQUESTS */}
+<IncomingRequestsPanel items={items} />
         <div className="rounded-[16px] border border-black/10 bg-white px-5 py-4">
           <p className="text-[12.5px] font-medium text-[#6b6d75]">
             Pending requests

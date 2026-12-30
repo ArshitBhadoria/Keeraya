@@ -1,10 +1,8 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import {
-  ItemDetailClient,
-  findStaticItem,
-} from "@/components/ItemDetailClient";
+import { ItemDetailClient } from "@/components/ItemDetailClient";
+import { BROWSE_ITEMS } from "@/data/items";
 
 export const metadata: Metadata = {
   title: "Item details — Keeraya",
@@ -17,8 +15,17 @@ async function ItemDetailLoader({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const initialItem = findStaticItem(id);
-  return <ItemDetailClient itemId={id} initialItem={initialItem} />;
+
+  // Find the item on the server
+  const initialItem =
+    BROWSE_ITEMS.find((entry) => entry.id === id) ?? null;
+
+  return (
+    <ItemDetailClient
+      itemId={id}
+      initialItem={initialItem}
+    />
+  );
 }
 
 export default function ItemDetailPage({
@@ -39,6 +46,7 @@ export default function ItemDetailPage({
           <ItemDetailLoader params={params} />
         </Suspense>
       </main>
+
       <Footer />
     </div>
   );
